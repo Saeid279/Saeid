@@ -1,0 +1,2846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>
+        Nanjing Ansan Xinyue Trading Co., Ltd. | Global Trade and Technology
+    </title>
+    <meta
+        name="description"
+        content="Nanjing Ansan Xinyue Trading Co., Ltd. provides international trade, automotive, intelligent technology, sourcing, translation, design, and business consulting services from Nanjing, China."
+    >
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html,
+        body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            min-height: 900vh;
+            font-family: 'Outfit', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+            cursor: none;
+        }
+        * {
+            cursor: none !important;
+        }
+        ::-webkit-scrollbar {
+            display: none;
+            width: 0;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 4px;
+        }
+
+        /* ---------- WebGL canvas ---------- */
+        #webgl {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+        }
+
+        /* ---------- Custom cursor ---------- */
+        .cursor-inner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 6px;
+            border: 2px solid rgba(255, 255, 255, 1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+        }
+        .cursor-outer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 40px;
+            height: 40px;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9998;
+            transition:
+                width 0.3s,
+                height 0.3s,
+                background 0.3s,
+                border-color 0.3s;
+        }
+        .cursor-outer.hover {
+            width: 64px;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 1);
+        }
+        .cursor-inner.hover {
+            width: 4px;
+            height: 4px;
+        }
+
+        /* ---------- Cinematic container ---------- */
+        .cinematic-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0 60px 40px 60px;
+            box-sizing: border-box;
+        }
+
+        /* ---------- Header ---------- */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            z-index: 20;
+            pointer-events: auto;
+            padding: 20px 0;
+        }
+        .brand {
+            display: flex;
+            flex-direction: column;
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .brand-logo-img {
+            display: block;
+            height: 26px;
+            width: auto;
+            margin-bottom: 5px;
+        }
+        .brand-main {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 4px;
+        }
+        .brand-cn {
+            margin-top: 4px;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 9px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.58);
+        }
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            transition:
+                color 0.3s,
+                opacity 0.3s;
+        }
+        .nav-link:hover {
+            opacity: 0.68;
+        }
+        .nav-dot {
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 40px;
+            padding: 10px 24px;
+            background: #ffffff;
+            color: #000000;
+            text-decoration: none;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            border-radius: 20px;
+            transition:
+                transform 0.3s,
+                background 0.3s;
+        }
+        .contact-btn:hover {
+            transform: scale(1.05);
+            background: #f0f0f0;
+        }
+        .btn-circle {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border: 1px solid #000000;
+            border-radius: 50%;
+        }
+
+        /* ---------- Slides ---------- */
+        .slide {
+            position: absolute;
+            bottom: 12%;
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            transition:
+                opacity 0.8s ease,
+                visibility 0.8s ease;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        #slide-1 {
+            left: 0;
+            width: 100%;
+        }
+        #slide-1 .slide-title,
+        #slide-1 .slide-title-cn,
+        #slide-1 .slide-eyebrow {
+            margin-left: 60px;
+        }
+        #slide-1 .desc-row {
+            position: relative;
+            display: flex;
+            width: 100%;
+        }
+        #slide-1 .col-1 {
+            margin-left: 60px;
+            width: calc(25vw - 60px);
+            max-width: calc(25vw - 60px);
+        }
+        #slide-1 .col-2 {
+            position: absolute;
+            left: calc(25vw + 40px);
+            width: calc(25vw - 60px);
+            max-width: calc(25vw - 60px);
+        }
+        #slide-2 {
+            left: 0;
+            width: 100%;
+        }
+        #slide-2 .slide-eyebrow,
+        #slide-2 .slide-title {
+            margin-left: calc(25vw + 40px);
+        }
+        #slide-2 .slide-desc,
+        #slide-2 .service-tags {
+            margin-left: calc(50vw + 20px);
+            width: calc(25vw - 60px);
+            max-width: calc(25vw - 60px);
+        }
+        #slide-3 {
+            left: calc(50vw + 20px);
+            width: calc(25vw - 60px);
+            max-width: calc(25vw - 60px);
+        }
+        #slide-4 {
+            left: calc(25% + 40px);
+            max-width: 650px;
+        }
+
+        /* ---------- Typography ---------- */
+        .slide-title {
+            white-space: nowrap;
+        }
+        .slide-title,
+        .contact-title {
+            font-family: 'Italiana', serif;
+            font-size: 108px;
+            line-height: 1;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: #fff6ed;
+        }
+        .slide-title-cn {
+            margin-top: -4px;
+            margin-bottom: 26px;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 5px;
+            color: rgba(255, 246, 237, 0.64);
+        }
+        .slide-eyebrow {
+            margin-bottom: 18px;
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.52);
+        }
+        .slide-desc {
+            font-size: 16px;
+            line-height: 1.7;
+            font-weight: 300;
+            color: #d1d5db;
+            letter-spacing: 0.3px;
+        }
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px;
+        }
+        .service-tags span {
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.035);
+            border-radius: 999px;
+            font-size: 9px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.74);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* ---------- Per-letter animation ---------- */
+        .slide-title .char,
+        .contact-title .char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(50px);
+            filter: blur(12px);
+            transition:
+                opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+                transform 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+                filter 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .slide.active .slide-title .char,
+        .contact-panel.active .contact-title .char {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+        .slide .slide-eyebrow,
+        .slide .slide-title-cn,
+        .slide .slide-desc,
+        .slide .service-tags {
+            opacity: 0;
+            transform: translateY(30px);
+            transition:
+                opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.45s,
+                transform 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.45s;
+        }
+        .slide.active .slide-eyebrow,
+        .slide.active .slide-title-cn,
+        .slide.active .slide-desc,
+        .slide.active .service-tags {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .slide.active .slide-eyebrow {
+            transition-delay: 0.1s;
+        }
+
+        /* ---------- Slide-two editorial image ---------- */
+        #slide-2-img {
+            position: fixed;
+            top: 90px;
+            left: 60px;
+            width: calc(25vw - 60px);
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            z-index: 2;
+            pointer-events: none;
+            clip-path: inset(0 0 100% 0);
+            transition:
+                clip-path 1.8s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.8s ease;
+            opacity: 0;
+        }
+        #slide-2-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.15);
+            transition:
+                transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #slide-2-img.active {
+            clip-path: inset(0 0 0 0);
+            opacity: 1;
+        }
+        #slide-2-img.active img {
+            transform: scale(1);
+        }
+        #slide-2-img.img-failed img {
+            display: none;
+        }
+        .image-fallback-world {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #05070f;
+            background-image:
+                radial-gradient(circle at 28% 34%, rgba(214, 165, 58, 0.55) 1.5px, transparent 2.5px),
+                radial-gradient(circle at 66% 26%, rgba(76, 167, 255, 0.55) 1.5px, transparent 2.5px),
+                radial-gradient(circle at 74% 62%, rgba(240, 204, 114, 0.5) 1.5px, transparent 2.5px),
+                radial-gradient(circle at 38% 70%, rgba(76, 167, 255, 0.45) 1.5px, transparent 2.5px),
+                radial-gradient(circle at 52% 46%, rgba(255, 255, 255, 0.4) 1px, transparent 2px),
+                radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1.4px),
+                linear-gradient(115deg, transparent 46%, rgba(214, 165, 58, 0.16) 50%, transparent 54%),
+                linear-gradient(65deg, transparent 46%, rgba(76, 167, 255, 0.14) 50%, transparent 54%),
+                radial-gradient(ellipse at center, rgba(20, 32, 64, 0.85), rgba(2, 3, 8, 1) 78%);
+            background-size:
+                100% 100%,
+                100% 100%,
+                100% 100%,
+                100% 100%,
+                100% 100%,
+                13px 13px,
+                100% 100%,
+                100% 100%,
+                100% 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .image-fallback-world::before {
+            content: '';
+            position: absolute;
+            top: 14%;
+            left: 12%;
+            width: 76%;
+            height: 72%;
+            border: 1px solid rgba(214, 165, 58, 0.22);
+            border-radius: 50%;
+            transform: rotate(-18deg) scaleY(0.62);
+        }
+        .image-fallback-world::after {
+            content: '';
+            position: absolute;
+            top: 22%;
+            left: 18%;
+            width: 64%;
+            height: 56%;
+            border: 1px solid rgba(76, 167, 255, 0.2);
+            border-radius: 50%;
+            transform: rotate(24deg) scaleY(0.55);
+        }
+        #slide-2-img.img-failed .image-fallback-world {
+            display: block;
+        }
+
+        /* ---------- Contact panel ---------- */
+        .contact-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 11;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 60px 60px 60px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition:
+                opacity 1s ease,
+                visibility 1s ease;
+        }
+        .contact-panel.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .contact-panel-inner {
+            width: 100%;
+            max-width: 1060px;
+        }
+        .contact-title {
+            font-size: 76px;
+            margin-bottom: 40px;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 34px;
+        }
+        .contact-card {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 26px 24px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            opacity: 0;
+            transform: translateY(30px);
+            transition:
+                opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.5s,
+                transform 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.5s;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .contact-panel.active .contact-card {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .contact-panel.active .contact-card:nth-child(2) {
+            transition-delay: 0.62s;
+        }
+        .contact-panel.active .contact-card:nth-child(3) {
+            transition-delay: 0.74s;
+        }
+        .contact-label {
+            font-size: 9px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: rgba(240, 204, 114, 0.75);
+        }
+        .contact-card strong {
+            font-size: 17px;
+            font-weight: 500;
+            color: #fff6ed;
+        }
+        .contact-card a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .contact-card a:hover {
+            color: #f0cc72;
+        }
+        .contact-card address {
+            font-style: normal;
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.7;
+            color: #d1d5db;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .license-img {
+            display: block;
+            max-width: 180px;
+            max-height: 110px;
+            object-fit: contain;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 8px;
+            opacity: 0.85;
+        }
+        .legal-line {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.48);
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .legal-line span:first-child {
+            font-family: 'Noto Sans SC', sans-serif;
+            text-transform: none;
+        }
+
+        /* ---------- Holographic panels ---------- */
+        .holo-panel {
+            position: fixed;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            font-size: 8px;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.56);
+            pointer-events: none;
+            z-index: 4;
+            text-transform: uppercase;
+            white-space: nowrap;
+            will-change: transform, opacity;
+        }
+        #holo-1 { top: 21%; left: 6%; }
+        #holo-2 { top: 30%; right: 9%; }
+        #holo-3 { top: 55%; right: 6%; }
+        #holo-4 { top: 44%; left: 20%; }
+        #holo-5 { top: 16%; right: 26%; }
+        #holo-6 { top: 64%; right: 22%; }
+        #holo-7 { top: 33%; left: 12%; }
+
+        /* ---------- Grid overlay ---------- */
+        .grid-horizontal-line {
+            position: fixed;
+            top: 84px;
+            left: 60px;
+            right: 60px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.12);
+            z-index: 5;
+            pointer-events: none;
+        }
+        .grid-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 60px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .grid-line {
+            position: relative;
+            width: 1px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .grid-dot {
+            position: absolute;
+            left: -1.5px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.28);
+        }
+        .grid-dot.top {
+            top: 12%;
+        }
+        .grid-dot.bottom {
+            top: 78%;
+        }
+        .story-dashes {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .story-dash {
+            width: 2px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.14);
+            overflow: hidden;
+        }
+        .story-dash-fill {
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(#f0cc72, #d6a53a);
+        }
+
+        /* ---------- WebGL fallback ---------- */
+        .webgl-fallback {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            display: none;
+            padding: 12px 20px;
+            max-width: 90vw;
+            background: rgba(20, 20, 24, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            color: rgba(255, 255, 255, 0.85);
+            text-align: center;
+        }
+        .webgl-fallback.visible {
+            display: block;
+        }
+
+        /* ---------- Responsive: below 900px ---------- */
+        @media (max-width: 900px) {
+            .cinematic-container {
+                padding: 0 24px 32px 24px;
+            }
+            .header-nav {
+                display: none;
+            }
+            .grid-lines {
+                padding: 0 24px;
+            }
+            .grid-line:nth-child(2),
+            .grid-line:nth-child(4) {
+                display: none;
+            }
+            .grid-horizontal-line {
+                left: 24px;
+                right: 24px;
+            }
+            .slide-title,
+            .contact-title {
+                font-size:
+                    clamp(
+                        48px,
+                        13vw,
+                        82px
+                    );
+            }
+            .slide-title {
+                font-size: clamp(40px, 11vw, 82px);
+            }
+            .contact-title {
+                white-space: nowrap;
+                font-size: clamp(28px, 9vw, 64px);
+            }
+            .slide {
+                bottom: 9%;
+                max-width: 90vw;
+            }
+            #slide-1 .slide-title,
+            #slide-1 .slide-title-cn,
+            #slide-1 .slide-eyebrow {
+                margin-left: 24px;
+            }
+            #slide-1 .desc-row {
+                flex-direction: column;
+                gap: 14px;
+            }
+            #slide-1 .col-1 {
+                margin-left: 24px;
+                width: min(78vw, 420px);
+                max-width: min(78vw, 420px);
+            }
+            #slide-1 .col-2 {
+                position: static;
+                margin-left: 24px;
+                width: min(78vw, 420px);
+                max-width: min(78vw, 420px);
+            }
+            #slide-2 .slide-eyebrow,
+            #slide-2 .slide-title {
+                margin-left: 24px;
+            }
+            #slide-2 .slide-desc,
+            #slide-2 .service-tags {
+                margin-left: 24px;
+                width: min(84vw, 480px);
+                max-width: min(84vw, 480px);
+            }
+            #slide-3 {
+                left: 24px;
+                width: min(84vw, 480px);
+                max-width: min(84vw, 480px);
+            }
+            #slide-4 {
+                left: 24px;
+                max-width: min(84vw, 560px);
+            }
+            #slide-2-img {
+                top: 108px;
+                left: 24px;
+                width: min(40vw, 220px);
+            }
+            .contact-panel {
+                padding: 96px 24px 40px 24px;
+                overflow-y: auto;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .contact-card {
+                padding: 20px 18px;
+            }
+            #holo-4,
+            #holo-5,
+            #holo-6,
+            #holo-7 {
+                display: none;
+            }
+        }
+
+        /* ---------- Responsive: below 600px ---------- */
+        @media (max-width: 600px) {
+            .cinematic-container {
+                padding: 0 18px 26px 18px;
+            }
+            .grid-lines {
+                padding: 0 18px;
+            }
+            .grid-horizontal-line {
+                left: 18px;
+                right: 18px;
+            }
+            body {
+                font-size: 14px;
+            }
+            .slide-desc {
+                font-size: 14px;
+            }
+            .contact-btn {
+                min-height: 44px;
+            }
+            .contact-card a {
+                display: inline-block;
+                padding: 4px 0;
+                min-height: 30px;
+            }
+            #slide-1 .slide-title,
+            #slide-1 .slide-title-cn,
+            #slide-1 .slide-eyebrow,
+            #slide-1 .col-1,
+            #slide-1 .col-2,
+            #slide-2 .slide-eyebrow,
+            #slide-2 .slide-title,
+            #slide-2 .slide-desc,
+            #slide-2 .service-tags,
+            #slide-3,
+            #slide-4 {
+                margin-left: 18px;
+                left: auto;
+            }
+            #slide-3,
+            #slide-4 {
+                left: 0;
+            }
+            .slide-title {
+                font-size: clamp(30px, 10vw, 60px);
+            }
+            .contact-title {
+                font-size: clamp(24px, 8.4vw, 44px);
+            }
+            .contact-card address {
+                overflow-wrap: break-word;
+            }
+            #slide-2-img {
+                top: 100px;
+                left: 18px;
+                width: min(38vw, 170px);
+            }
+            #holo-2,
+            #holo-3 {
+                display: none;
+            }
+        }
+
+        /* ---------- Touch devices ---------- */
+        @media (hover: none), (pointer: coarse) {
+            body,
+            * {
+                cursor: auto !important;
+            }
+            .cursor-inner,
+            .cursor-outer {
+                display: none;
+            }
+        }
+
+        /* ---------- Reduced motion ---------- */
+        @media (prefers-reduced-motion: reduce) {
+            .slide-title .char,
+            .contact-title .char {
+                transition: opacity 0.4s ease !important;
+                transition-delay: 0s !important;
+                transform: none !important;
+                filter: none !important;
+            }
+            .slide .slide-eyebrow,
+            .slide .slide-title-cn,
+            .slide .slide-desc,
+            .slide .service-tags,
+            .contact-card {
+                transition: opacity 0.4s ease !important;
+                transform: none !important;
+            }
+            #slide-2-img {
+                transition: opacity 0.4s ease !important;
+            }
+            #slide-2-img img {
+                transform: none !important;
+                transition: none !important;
+            }
+            .contact-btn:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-inner" aria-hidden="true"></div>
+    <div class="cursor-outer" aria-hidden="true"></div>
+
+    <div class="cinematic-container">
+        <header class="main-header">
+            <a
+                class="brand"
+                href="#"
+                aria-label="Nanjing Ansan Xinyue home"
+            >
+                <img
+                    class="brand-logo-img"
+                    src="./assets/logo.png"
+                    alt=""
+                    aria-hidden="true"
+                    onerror="this.remove()"
+                >
+                <span class="brand-main">ANSAN XINYUE</span>
+                <span class="brand-cn">南京安山新岳</span>
+            </a>
+            <nav
+                class="header-nav"
+                aria-label="Main navigation"
+            >
+                <a href="#slide-1" class="nav-link">Company</a>
+                <span class="nav-dot"></span>
+                <a href="#slide-2" class="nav-link">Trade</a>
+                <span class="nav-dot"></span>
+                <a href="#slide-3" class="nav-link">Technology</a>
+                <span class="nav-dot"></span>
+                <a href="#slide-4" class="nav-link">Services</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#contact" class="contact-btn">
+                    Contact
+                    <span class="btn-circle"></span>
+                </a>
+            </div>
+        </header>
+
+        <main>
+            <section class="slide" id="slide-1">
+                <p class="slide-eyebrow">
+                    NANJING · CHINA · EST. 2026
+                </p>
+                <h1 class="slide-title">
+                    Global Trade.<br>
+                    Intelligent Future.
+                </h1>
+                <p class="slide-title-cn">
+                    连接市场、技术与全球商业机会
+                </p>
+                <div class="desc-row">
+                    <p class="slide-desc col-1">
+                        Nanjing Ansan Xinyue Trading Co., Ltd. connects products,
+                        technologies, suppliers, and commercial opportunities across
+                        international markets.
+                    </p>
+                    <p class="slide-desc col-2">
+                        Based in Nanjing, China, we combine international trade,
+                        automotive solutions, intelligent technology, translation,
+                        design, and business consulting.
+                    </p>
+                </div>
+            </section>
+
+            <section class="slide" id="slide-2">
+                <p class="slide-eyebrow">
+                    INTERNATIONAL COMMERCE
+                </p>
+                <h2 class="slide-title">
+                    Trade Without<br>
+                    Boundaries
+                </h2>
+                <p class="slide-desc">
+                    We support international sourcing, supplier coordination,
+                    buyer connections, commercial communication, and cross-border
+                    trade between China and overseas markets.
+                </p>
+                <div class="service-tags">
+                    <span>Product Sourcing</span>
+                    <span>Supplier Coordination</span>
+                    <span>Cross-Border Trade</span>
+                    <span>Commercial Support</span>
+                </div>
+            </section>
+
+            <section class="slide" id="slide-3">
+                <p class="slide-eyebrow">
+                    MOBILITY · AUTOMATION · DIGITAL SYSTEMS
+                </p>
+                <h2 class="slide-title">
+                    Intelligent<br>
+                    Solutions
+                </h2>
+                <p class="slide-desc">
+                    Our scope includes automobiles, new-energy vehicles,
+                    automotive parts, smart vehicle equipment, intelligent robots,
+                    smart-home products, software, and technical services.
+                </p>
+                <div class="service-tags">
+                    <span>Automotive</span>
+                    <span>New-Energy Vehicles</span>
+                    <span>Intelligent Robots</span>
+                    <span>Smart Equipment</span>
+                    <span>Software</span>
+                </div>
+            </section>
+
+            <section class="slide" id="slide-4">
+                <p class="slide-eyebrow">
+                    COMMUNICATION · DESIGN · STRATEGY
+                </p>
+                <h2 class="slide-title">
+                    Built for<br>
+                    Connection
+                </h2>
+                <p class="slide-desc">
+                    We provide translation, marketing planning, corporate image
+                    development, advertising, graphic design, industrial design,
+                    information consulting, and cultural exchange support.
+                </p>
+                <div class="service-tags">
+                    <span>Translation</span>
+                    <span>Marketing</span>
+                    <span>Corporate Identity</span>
+                    <span>Design</span>
+                    <span>Consulting</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div
+        class="slide-image-mask"
+        id="slide-2-img"
+        aria-hidden="true"
+    >
+        <img
+            src="./assets/office.jpg"
+            alt="Nanjing Ansan Xinyue company office"
+            onerror="this.parentElement.classList.add('img-failed')"
+        >
+        <div class="image-fallback-world"></div>
+    </div>
+
+    <section class="contact-panel" id="contact">
+        <div class="contact-panel-inner">
+            <p class="slide-eyebrow">
+                START A CONVERSATION
+            </p>
+            <h2 class="contact-title">
+                Connect Your Business<br>
+                to New Opportunities.
+            </h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <span class="contact-label">
+                        Primary Contact
+                    </span>
+                    <strong>
+                        Saeid Angouti
+                    </strong>
+                    <a href="tel:+8618595523033">
+                        +86 185 9552 3033
+                    </a>
+                </div>
+                <div class="contact-card">
+                    <span class="contact-label">
+                        Finance Manager
+                    </span>
+                    <strong>
+                        Zhan Sansan
+                    </strong>
+                    <a href="tel:+8613016450391">
+                        +86 130 1645 0391
+                    </a>
+                </div>
+                <div class="contact-card address-card">
+                    <span class="contact-label">
+                        Registered Address
+                    </span>
+                    <address>
+                        Building 27, No. 102 Shuiji Road,<br>
+                        Gulou District, Nanjing City,<br>
+                        Jiangsu Province, China
+                    </address>
+                </div>
+            </div>
+            <img
+                class="license-img"
+                src="./assets/company-license.jpg"
+                alt="Nanjing Ansan Xinyue Trading Co., Ltd. business license"
+                onerror="this.remove()"
+            >
+            <div class="legal-line">
+                <span>南京安山新岳贸易有限公司</span>
+                <span>Registered June 11, 2026</span>
+                <span>Registered Capital: RMB 100,000</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="holo-panel" id="holo-1" data-depth="0.6">INTERNATIONAL TRADE</div>
+    <div class="holo-panel" id="holo-2" data-depth="1.1">AUTOMOTIVE</div>
+    <div class="holo-panel" id="holo-3" data-depth="0.8">INTELLIGENT TECHNOLOGY</div>
+    <div class="holo-panel" id="holo-4" data-depth="1.4">BUSINESS SERVICES</div>
+    <div class="holo-panel" id="holo-5" data-depth="0.9">NANJING · CHINA</div>
+    <div class="holo-panel" id="holo-6" data-depth="1.2">GLOBAL CONNECTION</div>
+    <div class="holo-panel" id="holo-7" data-depth="0.7">EST. 2026</div>
+
+    <div class="grid-horizontal-line"></div>
+    <div class="grid-lines" aria-hidden="true">
+        <div class="grid-line">
+            <div class="grid-dot top"></div>
+            <div class="grid-dot bottom"></div>
+        </div>
+        <div class="grid-line">
+            <div class="grid-dot top"></div>
+            <div class="grid-dot bottom"></div>
+        </div>
+        <div class="grid-line">
+            <div class="grid-dot top"></div>
+            <div class="grid-dot bottom"></div>
+        </div>
+        <div class="grid-line">
+            <div class="grid-dot top"></div>
+            <div class="grid-dot bottom"></div>
+        </div>
+        <div class="grid-line story-progress-container">
+            <div class="grid-dot top"></div>
+            <div class="grid-dot bottom"></div>
+            <div class="story-dashes">
+                <div class="story-dash">
+                    <div
+                        class="story-dash-fill"
+                        id="dash-fill-1"
+                    ></div>
+                </div>
+                <div class="story-dash">
+                    <div
+                        class="story-dash-fill"
+                        id="dash-fill-2"
+                    ></div>
+                </div>
+                <div class="story-dash">
+                    <div
+                        class="story-dash-fill"
+                        id="dash-fill-3"
+                    ></div>
+                </div>
+                <div class="story-dash">
+                    <div
+                        class="story-dash-fill"
+                        id="dash-fill-4"
+                    ></div>
+                </div>
+                <div class="story-dash">
+                    <div
+                        class="story-dash-fill"
+                        id="dash-fill-5"
+                    ></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div
+        class="webgl-fallback"
+        role="status"
+        aria-live="polite"
+    >
+        Interactive 3D presentation is unavailable on this device.
+        Company information remains accessible below.
+    </div>
+
+    <canvas id="webgl" aria-hidden="true"></canvas>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/examples/jsm/loaders/GLTFLoader.js": "https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"
+        }
+    }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+
+        const ASSET_BASE_URL = "./assets";
+
+        /* ---------- State ---------- */
+        const canvas = document.querySelector('#webgl');
+        let scene;
+        let camera;
+        let renderer;
+        let logoModel;
+        let logoPivot;
+        let mixer;
+        const clock = new THREE.Clock();
+        let currentScroll = 0;
+        let targetScroll = 0;
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetMouseX = 0;
+        let targetMouseY = 0;
+        let cursorX = window.innerWidth / 2;
+        let cursorY = window.innerHeight / 2;
+        let outerCursorX = window.innerWidth / 2;
+        let outerCursorY = window.innerHeight / 2;
+        let bgMaterial;
+        let dataParticles;
+        let tradeNetwork;
+        let tradeNodes = [];
+        let movingTradeParticles = [];
+        const particleData = [];
+        const desktopParticleCount = 450;
+        const mobileParticleCount = 250;
+        const sizes = {
+            width: window.innerWidth,
+            height: window.innerHeight
+        };
+
+        let webglAvailable = false;
+        let isPageVisible = true;
+        let elapsedTime = 0;
+        let scanLight = null;
+        let rimLight = null;
+        let tradeRingMaterials = [];
+        let resizeTimer = null;
+
+        const isTouchDevice =
+            window.matchMedia('(hover: none), (pointer: coarse)').matches;
+        const prefersReducedMotion =
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isSmallScreen = window.innerWidth < 900;
+
+        const scrollLerp = prefersReducedMotion ? 0.15 : 0.025;
+        const particleCount =
+            (isSmallScreen || isTouchDevice)
+                ? mobileParticleCount
+                : desktopParticleCount;
+
+        /* Preallocated vectors */
+        const targetCameraPosition = new THREE.Vector3();
+        const targetLookAt = new THREE.Vector3();
+        const currentLookAt = new THREE.Vector3(-0.9, 0, 0);
+
+        /* ---------- Cached DOM ---------- */
+        let cursorInner;
+        let cursorOuter;
+        let slideEls = {};
+        let imageMask;
+        let contactPanel;
+        let dashFills = [];
+        let gridDots = [];
+        let holoPanels = [];
+        let webglFallbackEl;
+
+        function cacheDOM() {
+            cursorInner = document.querySelector('.cursor-inner');
+            cursorOuter = document.querySelector('.cursor-outer');
+            slideEls = {
+                slide1: document.getElementById('slide-1'),
+                slide2: document.getElementById('slide-2'),
+                slide3: document.getElementById('slide-3'),
+                slide4: document.getElementById('slide-4')
+            };
+            imageMask = document.getElementById('slide-2-img');
+            contactPanel = document.getElementById('contact');
+            dashFills = [
+                document.getElementById('dash-fill-1'),
+                document.getElementById('dash-fill-2'),
+                document.getElementById('dash-fill-3'),
+                document.getElementById('dash-fill-4'),
+                document.getElementById('dash-fill-5')
+            ];
+            gridDots = Array.from(
+                document.querySelectorAll('.grid-dot')
+            );
+            holoPanels = Array.from(
+                document.querySelectorAll('.holo-panel')
+            );
+            webglFallbackEl =
+                document.querySelector('.webgl-fallback');
+        }
+
+        /* ---------- Title splitting ---------- */
+        function splitTitlesIntoChars() {
+            const titles = document.querySelectorAll(
+                '.slide-title, .contact-title'
+            );
+            titles.forEach((title) => {
+                const text = title.innerHTML;
+                let newHTML = '';
+                let delayCounter = 0;
+                const parts = text.split(/(<br\s*\/?>)/i);
+                parts.forEach((part) => {
+                    if (part.toLowerCase().startsWith('<br')) {
+                        newHTML += part;
+                    } else {
+                        const cleaned = part.replace(/\s+/g, ' ').trim();
+                        for (let i = 0; i < cleaned.length; i++) {
+                            if (cleaned[i] === ' ') {
+                                newHTML += ' ';
+                            } else {
+                                newHTML +=
+                                    '<span class="char" style="transition-delay:' +
+                                    (delayCounter * 0.035) +
+                                    's">' +
+                                    cleaned[i] +
+                                    '</span>';
+                                delayCounter++;
+                            }
+                        }
+                    }
+                });
+                title.innerHTML = newHTML;
+            });
+        }
+
+        /* ---------- Image fallbacks (late-error safety) ---------- */
+        function setupImageFallbacks() {
+            const officeImg = imageMask
+                ? imageMask.querySelector('img')
+                : null;
+            if (
+                officeImg &&
+                officeImg.complete &&
+                officeImg.naturalWidth === 0
+            ) {
+                imageMask.classList.add('img-failed');
+            }
+            const licenseImg =
+                document.querySelector('.license-img');
+            if (
+                licenseImg &&
+                licenseImg.complete &&
+                licenseImg.naturalWidth === 0
+            ) {
+                licenseImg.remove();
+            }
+            const brandImg =
+                document.querySelector('.brand-logo-img');
+            if (
+                brandImg &&
+                brandImg.complete &&
+                brandImg.naturalWidth === 0
+            ) {
+                brandImg.remove();
+            }
+        }
+
+        /* ---------- Navigation ---------- */
+        const NAV_TARGETS = [
+            0.0,
+            0.32,
+            0.58,
+            0.81
+        ];
+
+        function scrollToFraction(fraction) {
+            const maxScroll =
+                document.documentElement.scrollHeight -
+                window.innerHeight;
+            const targetY = maxScroll * fraction;
+            window.scrollTo({
+                top: targetY,
+                behavior: 'smooth'
+            });
+        }
+
+        function setupNavigation() {
+            const navLinks = document.querySelectorAll(
+                '.header-nav .nav-link'
+            );
+            navLinks.forEach((link, i) => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    scrollToFraction(NAV_TARGETS[i]);
+                });
+            });
+            const contactBtn =
+                document.querySelector('.contact-btn');
+            if (contactBtn) {
+                contactBtn.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    scrollToFraction(0.96);
+                });
+            }
+            const brand = document.querySelector('.brand');
+            if (brand) {
+                brand.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    scrollToFraction(0);
+                });
+            }
+        }
+
+        /* ---------- Custom cursor ---------- */
+        function setupCursor() {
+            if (isTouchDevice) {
+                return;
+            }
+            window.addEventListener(
+                'mousemove',
+                (event) => {
+                    cursorX = event.clientX;
+                    cursorY = event.clientY;
+                    cursorInner.style.left =
+                        `${cursorX}px`;
+                    cursorInner.style.top =
+                        `${cursorY}px`;
+                    targetMouseX =
+                        (
+                            event.clientX /
+                            window.innerWidth
+                        ) *
+                        2 -
+                        1;
+                    targetMouseY =
+                        (
+                            event.clientY /
+                            window.innerHeight
+                        ) *
+                        2 -
+                        1;
+                }
+            );
+            const hoverTargets =
+                document.querySelectorAll('a, button');
+            hoverTargets.forEach((el) => {
+                el.addEventListener('mouseenter', () => {
+                    cursorOuter.classList.add('hover');
+                    cursorInner.classList.add('hover');
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursorOuter.classList.remove('hover');
+                    cursorInner.classList.remove('hover');
+                });
+            });
+        }
+
+        /* ---------- WebGL scene ---------- */
+        const shaderUniforms = {
+            uTime: {
+                value: 0
+            },
+            uResolution: {
+                value: new THREE.Vector2(
+                    window.innerWidth,
+                    window.innerHeight
+                )
+            },
+            uMouse: {
+                value: new THREE.Vector2(0, 0)
+            },
+            uScroll: {
+                value: 0
+            }
+        };
+
+        function createBackgroundShader() {
+            bgMaterial = new THREE.ShaderMaterial({
+                uniforms: shaderUniforms,
+                depthWrite: false,
+                depthTest: false,
+                vertexShader: `
+                    varying vec2 vUv;
+                    void main() {
+                        vUv = uv;
+                        gl_Position =
+                            projectionMatrix *
+                            modelViewMatrix *
+                            vec4(position, 1.0);
+                    }
+                `,
+                fragmentShader: `
+                    uniform float uTime;
+                    uniform vec2 uResolution;
+                    uniform vec2 uMouse;
+                    uniform float uScroll;
+                    varying vec2 vUv;
+
+                    float wave(vec2 p, float freq, float angle, float t) {
+                        vec2 dir = vec2(cos(angle), sin(angle));
+                        return sin(dot(p, dir) * freq + t);
+                    }
+
+                    void main() {
+                        vec2 uv = vUv - 0.5;
+                        uv.x *= uResolution.x / max(uResolution.y, 1.0);
+                        float t = uTime * 0.08;
+                        float scrollDeform = uScroll * 5.0;
+
+                        vec2 p = uv + uMouse * 0.04;
+                        float w1 = wave(p, 2.4, 0.6, t * 2.0 + scrollDeform);
+                        float w2 = wave(p, 3.2, -0.7, t * 2.7 + scrollDeform * 0.7);
+                        float w3 = wave(p, 4.0, 1.2, t * 3.3 + scrollDeform * 0.4);
+                        float h = w1 * 0.50 + w2 * 0.35 + w3 * 0.15;
+                        h = h * 0.5 + 0.5;
+
+                        float crest = pow(
+                            smoothstep(0.68, 1.0, h),
+                            2.0
+                        ) * 1.4;
+
+                        vec3 black = vec3(0.0);
+                        vec3 warmBase = mix(
+                            black,
+                            vec3(0.105, 0.062, 0.020),
+                            h
+                        );
+                        vec3 warmCrest = vec3(0.60, 0.44, 0.185);
+                        vec3 warm = warmBase + warmCrest * crest * 0.45;
+
+                        vec3 coolBase = mix(
+                            black,
+                            vec3(0.010, 0.035, 0.105),
+                            h
+                        );
+                        vec3 coolCrest = vec3(0.20, 0.42, 0.72);
+                        vec3 cool = coolBase + coolCrest * crest * 0.45;
+
+                        float phase = smoothstep(0.18, 0.72, uScroll);
+                        vec3 col = mix(warm, cool, phase);
+
+                        float vignette = 1.0 - dot(uv, uv) * 0.12;
+                        col *= vignette;
+                        col *= 0.34;
+
+                        gl_FragColor = vec4(col, 1.0);
+                    }
+                `
+            });
+            const bgGeometry =
+                new THREE.PlaneGeometry(30, 30);
+            const bgMesh =
+                new THREE.Mesh(
+                    bgGeometry,
+                    bgMaterial
+                );
+            bgMesh.position.set(0, 0, -8);
+            bgMesh.renderOrder = -10;
+            camera.add(bgMesh);
+        }
+
+        function createLighting() {
+            const ambientLight = new THREE.AmbientLight(
+                '#ffffff',
+                0.1
+            );
+            scene.add(ambientLight);
+
+            const keyLight = new THREE.SpotLight(
+                '#fff8eb',
+                18.0
+            );
+            keyLight.position.set(4, 6, 3);
+            keyLight.angle = Math.PI / 4;
+            keyLight.penumbra = 0.9;
+            keyLight.castShadow = true;
+            keyLight.shadow.mapSize.width =
+                (isSmallScreen || isTouchDevice) ? 1024 : 2048;
+            keyLight.shadow.mapSize.height =
+                (isSmallScreen || isTouchDevice) ? 1024 : 2048;
+            keyLight.shadow.camera.near = 1.0;
+            keyLight.shadow.camera.far = 15;
+            keyLight.shadow.bias = -0.001;
+            scene.add(keyLight);
+
+            rimLight = new THREE.DirectionalLight(
+                '#88cfff',
+                4.5
+            );
+            rimLight.position.set(-5, 3, -4);
+            scene.add(rimLight);
+
+            const fillLight = new THREE.DirectionalLight(
+                '#d79a3b',
+                1.1
+            );
+            fillLight.position.set(-2, -4, 2);
+            scene.add(fillLight);
+
+            const innerAmber = new THREE.PointLight(
+                '#ffb84d',
+                2.4,
+                6
+            );
+            innerAmber.position.set(0.8, 0.4, 1.2);
+            scene.add(innerAmber);
+
+            const innerPaleGold = new THREE.PointLight(
+                '#ffe6ad',
+                1.6,
+                5
+            );
+            innerPaleGold.position.set(-0.9, 1.0, 0.8);
+            scene.add(innerPaleGold);
+
+            scanLight = new THREE.SpotLight(
+                '#4ca7ff',
+                0.0
+            );
+            scanLight.angle = Math.PI / 7;
+            scanLight.penumbra = 1.0;
+            scanLight.position.set(0, 2.5, 2.5);
+            scanLight.target.position.set(0, 0, 0);
+            scene.add(scanLight);
+            scene.add(scanLight.target);
+        }
+
+        function createEnvironmentReflections() {
+            const pmrem = new THREE.PMREMGenerator(renderer);
+            const envScene = new THREE.Scene();
+            const shell = new THREE.Mesh(
+                new THREE.SphereGeometry(6, 16, 16),
+                new THREE.MeshBasicMaterial({
+                    side: THREE.BackSide,
+                    color: '#08080e'
+                })
+            );
+            envScene.add(shell);
+            const warmPanel = new THREE.Mesh(
+                new THREE.PlaneGeometry(3, 3),
+                new THREE.MeshBasicMaterial({ color: '#caa25c' })
+            );
+            warmPanel.position.set(3, 3, 2);
+            warmPanel.lookAt(0, 0, 0);
+            envScene.add(warmPanel);
+            const coolPanel = new THREE.Mesh(
+                new THREE.PlaneGeometry(4, 2),
+                new THREE.MeshBasicMaterial({ color: '#1c3a55' })
+            );
+            coolPanel.position.set(-4, 2, -2);
+            coolPanel.lookAt(0, 0, 0);
+            envScene.add(coolPanel);
+            const bronzePanel = new THREE.Mesh(
+                new THREE.PlaneGeometry(4, 1.5),
+                new THREE.MeshBasicMaterial({ color: '#5c3f14' })
+            );
+            bronzePanel.position.set(0, -3, 3);
+            bronzePanel.lookAt(0, 0, 0);
+            envScene.add(bronzePanel);
+            scene.environment =
+                pmrem.fromScene(envScene, 0.04).texture;
+            pmrem.dispose();
+        }
+
+        /* ---------- Particles ---------- */
+        function createParticleTexture() {
+            const textureCanvas =
+                document.createElement('canvas');
+            textureCanvas.width = 16;
+            textureCanvas.height = 16;
+            const context =
+                textureCanvas.getContext('2d');
+            const gradient =
+                context.createRadialGradient(
+                    8,
+                    8,
+                    0,
+                    8,
+                    8,
+                    8
+                );
+            gradient.addColorStop(
+                0,
+                'rgba(255, 255, 255, 1)'
+            );
+            gradient.addColorStop(
+                0.25,
+                'rgba(255, 255, 255, 0.85)'
+            );
+            gradient.addColorStop(
+                0.6,
+                'rgba(255, 255, 255, 0.3)'
+            );
+            gradient.addColorStop(
+                1,
+                'rgba(0, 0, 0, 0)'
+            );
+            context.fillStyle = gradient;
+            context.fillRect(0, 0, 16, 16);
+            return new THREE.CanvasTexture(
+                textureCanvas
+            );
+        }
+
+        function createParticles() {
+            const geometry = new THREE.BufferGeometry();
+            const positions =
+                new Float32Array(particleCount * 3);
+            const colors =
+                new Float32Array(particleCount * 3);
+            const goldColor =
+                new THREE.Color('#ffbe5c');
+            const blueColor =
+                new THREE.Color('#8cc7ff');
+            const whiteColor =
+                new THREE.Color('#ffffff');
+
+            for (let i = 0; i < particleCount; i++) {
+                const radius = 1.6 + Math.random() * 4.4;
+                const angle = Math.random() * Math.PI * 2;
+                const y = -3 + Math.random() * 7;
+                particleData.push({
+                    radius,
+                    angle,
+                    y,
+                    orbitSpeed:
+                        (0.02 + Math.random() * 0.08) *
+                        (Math.random() > 0.5 ? 1 : -1),
+                    rise: 0.05 + Math.random() * 0.16,
+                    tf: 0.5 + Math.random() * 2.0,
+                    tp: Math.random() * Math.PI * 2
+                });
+                positions[i * 3] =
+                    Math.cos(angle) * radius;
+                positions[i * 3 + 1] = y;
+                positions[i * 3 + 2] =
+                    Math.sin(angle) * radius;
+
+                const roll = Math.random();
+                let c;
+                if (roll < 0.55) {
+                    c = goldColor;
+                } else if (roll < 0.85) {
+                    c = blueColor;
+                } else {
+                    c = whiteColor;
+                }
+                colors[i * 3] = c.r;
+                colors[i * 3 + 1] = c.g;
+                colors[i * 3 + 2] = c.b;
+            }
+            geometry.setAttribute(
+                'position',
+                new THREE.BufferAttribute(positions, 3)
+            );
+            geometry.setAttribute(
+                'color',
+                new THREE.BufferAttribute(colors, 3)
+            );
+            const material = new THREE.PointsMaterial({
+                size: 0.025,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.82,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                map: createParticleTexture()
+            });
+            dataParticles =
+                new THREE.Points(geometry, material);
+            scene.add(dataParticles);
+        }
+
+        function updateParticles(deltaTime) {
+            if (!dataParticles) {
+                return;
+            }
+            const positions =
+                dataParticles.geometry.attributes.position.array;
+            const scrollVelocity =
+                Math.abs(targetScroll - currentScroll);
+            const turbulence =
+                0.015 + scrollVelocity * 3.0;
+            const motionScale =
+                prefersReducedMotion ? 0.25 : 1.0;
+            for (let i = 0; i < particleCount; i++) {
+                const p = particleData[i];
+                p.angle +=
+                    p.orbitSpeed * deltaTime * motionScale;
+                p.y +=
+                    p.rise * deltaTime * motionScale;
+                if (p.y > 4.2) {
+                    p.y = -3.2;
+                }
+                const wobble =
+                    Math.sin(
+                        elapsedTime * p.tf + p.tp
+                    ) * turbulence;
+                positions[i * 3] =
+                    Math.cos(p.angle) * (p.radius + wobble);
+                positions[i * 3 + 1] = p.y;
+                positions[i * 3 + 2] =
+                    Math.sin(p.angle) * (p.radius + wobble);
+            }
+            dataParticles
+                .geometry
+                .attributes
+                .position
+                .needsUpdate = true;
+        }
+
+        /* ---------- Holographic trade network ---------- */
+        function createTradeNetwork() {
+            tradeNetwork = new THREE.Group();
+            scene.add(tradeNetwork);
+            tradeRingMaterials = [];
+
+            const ringConfigs = [
+                {
+                    rx: 2.6,
+                    rz: 2.0,
+                    tiltX: Math.PI / 2.25,
+                    tiltZ: 0.12,
+                    color: '#d6a53a',
+                    opacity: 0.28
+                },
+                {
+                    rx: 3.1,
+                    rz: 2.5,
+                    tiltX: Math.PI / 1.85,
+                    tiltZ: -0.28,
+                    color: '#4ca7ff',
+                    opacity: 0.18
+                },
+                {
+                    rx: 3.6,
+                    rz: 2.9,
+                    tiltX: Math.PI / 2.6,
+                    tiltZ: 0.42,
+                    color: '#f0cc72',
+                    opacity: 0.13
+                }
+            ];
+
+            const ringGroups = [];
+            ringConfigs.forEach((cfg) => {
+                const points = [];
+                const segments = 128;
+                for (let i = 0; i < segments; i++) {
+                    const a =
+                        (i / segments) * Math.PI * 2;
+                    points.push(
+                        new THREE.Vector3(
+                            Math.cos(a) * cfg.rx,
+                            0,
+                            Math.sin(a) * cfg.rz
+                        )
+                    );
+                }
+                const geometry =
+                    new THREE.BufferGeometry()
+                        .setFromPoints(points);
+                const material =
+                    new THREE.LineBasicMaterial({
+                        color: cfg.color,
+                        transparent: true,
+                        opacity: cfg.opacity,
+                        depthWrite: false
+                    });
+                tradeRingMaterials.push({
+                    material,
+                    baseOpacity: cfg.opacity
+                });
+                const ring =
+                    new THREE.LineLoop(geometry, material);
+                const holder = new THREE.Group();
+                holder.rotation.x = cfg.tiltX;
+                holder.rotation.z = cfg.tiltZ;
+                holder.add(ring);
+                tradeNetwork.add(holder);
+                ringGroups.push({ holder, ring, cfg });
+            });
+
+            /* Glowing nodes */
+            tradeNodes = [];
+            const nodeGeometry =
+                new THREE.SphereGeometry(0.02, 10, 10);
+            const nodePositions = [
+                new THREE.Vector3(2.4, 0.7, 0.6),
+                new THREE.Vector3(-2.1, 1.1, -0.9),
+                new THREE.Vector3(1.4, -0.8, 2.0),
+                new THREE.Vector3(-1.7, -0.4, 1.8),
+                new THREE.Vector3(0.4, 1.6, -2.3),
+                new THREE.Vector3(2.9, -0.2, -1.2),
+                new THREE.Vector3(-2.8, 0.3, 1.0),
+                new THREE.Vector3(0.9, 1.9, 1.6),
+                new THREE.Vector3(-0.6, -1.4, -2.4),
+                new THREE.Vector3(1.9, 0.2, -2.5)
+            ];
+            const nodeGoldMaterial =
+                new THREE.MeshStandardMaterial({
+                    color: '#d6a53a',
+                    emissive: '#a87718',
+                    emissiveIntensity: 1.4,
+                    roughness: 0.4,
+                    metalness: 0.5
+                });
+            const nodeBlueMaterial =
+                new THREE.MeshStandardMaterial({
+                    color: '#4ca7ff',
+                    emissive: '#1f5ea8',
+                    emissiveIntensity: 1.4,
+                    roughness: 0.4,
+                    metalness: 0.5
+                });
+            nodePositions.forEach((pos, i) => {
+                const node = new THREE.Mesh(
+                    nodeGeometry,
+                    i % 3 === 0
+                        ? nodeBlueMaterial
+                        : nodeGoldMaterial
+                );
+                node.position.copy(pos);
+                tradeNetwork.add(node);
+                tradeNodes.push(node);
+            });
+
+            /* Curved connections between nodes */
+            const connectionPairs = [
+                [0, 4],
+                [1, 2],
+                [3, 5],
+                [6, 7],
+                [8, 9],
+                [2, 6]
+            ];
+            const routeCurves = [];
+            const connectionMaterial =
+                new THREE.LineBasicMaterial({
+                    color: '#d6a53a',
+                    transparent: true,
+                    opacity: 0.14,
+                    depthWrite: false
+                });
+            const connectionMaterialBlue =
+                new THREE.LineBasicMaterial({
+                    color: '#4ca7ff',
+                    transparent: true,
+                    opacity: 0.12,
+                    depthWrite: false
+                });
+            tradeRingMaterials.push({
+                material: connectionMaterial,
+                baseOpacity: 0.14
+            });
+            tradeRingMaterials.push({
+                material: connectionMaterialBlue,
+                baseOpacity: 0.12
+            });
+            connectionPairs.forEach((pair, i) => {
+                const a = nodePositions[pair[0]];
+                const b = nodePositions[pair[1]];
+                const mid = new THREE.Vector3()
+                    .addVectors(a, b)
+                    .multiplyScalar(0.5);
+                mid.normalize()
+                    .multiplyScalar(mid.length() + 1.4);
+                const curve =
+                    new THREE.QuadraticBezierCurve3(
+                        a.clone(),
+                        mid,
+                        b.clone()
+                    );
+                routeCurves.push(curve);
+                const curvePoints = curve.getPoints(40);
+                const geometry =
+                    new THREE.BufferGeometry()
+                        .setFromPoints(curvePoints);
+                const line = new THREE.Line(
+                    geometry,
+                    i % 2 === 0
+                        ? connectionMaterial
+                        : connectionMaterialBlue
+                );
+                tradeNetwork.add(line);
+            });
+
+            /* Moving route particles */
+            movingTradeParticles = [];
+            const routeParticleGeometry =
+                new THREE.SphereGeometry(0.018, 8, 8);
+            const routeParticleMaterial =
+                new THREE.MeshBasicMaterial({
+                    color: '#f0cc72',
+                    transparent: true,
+                    opacity: 0.9,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                });
+            routeCurves.forEach((curve, i) => {
+                const dot = new THREE.Mesh(
+                    routeParticleGeometry,
+                    routeParticleMaterial
+                );
+                tradeNetwork.add(dot);
+                movingTradeParticles.push({
+                    dot,
+                    curve,
+                    t: (i / routeCurves.length),
+                    speed: 0.05 + (i % 3) * 0.025
+                });
+            });
+        }
+
+        function updateTradeNetwork(deltaTime) {
+            if (!tradeNetwork) {
+                return;
+            }
+            if (!prefersReducedMotion) {
+                tradeNetwork.rotation.y +=
+                    deltaTime * 0.045;
+            }
+            /* Network visibility: subtle at start, strongest mid-scroll */
+            const visibility =
+                0.35 +
+                Math.sin(
+                    Math.min(
+                        Math.max(currentScroll, 0),
+                        1
+                    ) * Math.PI
+                ) * 0.65;
+            tradeRingMaterials.forEach((entry) => {
+                entry.material.opacity =
+                    entry.baseOpacity * visibility;
+            });
+            const particleSpeedScale =
+                currentScroll > 0.85
+                    ? 0.45
+                    : 1.0;
+            for (
+                let i = 0;
+                i < movingTradeParticles.length;
+                i++
+            ) {
+                const mp = movingTradeParticles[i];
+                mp.t +=
+                    deltaTime *
+                    mp.speed *
+                    particleSpeedScale *
+                    (prefersReducedMotion ? 0.3 : 1.0);
+                if (mp.t > 1) {
+                    mp.t -= 1;
+                }
+                mp.curve.getPointAt(
+                    mp.t,
+                    mp.dot.position
+                );
+                mp.dot.material.opacity =
+                    0.9 * visibility;
+            }
+        }
+
+        /* ---------- Gold mountain logo ---------- */
+        function loadGoldMountainLogo() {
+            const loader = new GLTFLoader();
+            loader.load(
+                `${ASSET_BASE_URL}/gold-mountain-logo.glb`,
+                (gltf) => {
+                    logoModel = gltf.scene;
+                    logoPivot = new THREE.Group();
+                    scene.add(logoPivot);
+                    logoPivot.add(logoModel);
+                    const goldMaterial =
+                        new THREE.MeshStandardMaterial({
+                            color: new THREE.Color('#d6a53a'),
+                            roughness: 0.28,
+                            metalness: 0.95,
+                            envMapIntensity: 0.55
+                        });
+                    logoModel.traverse((child) => {
+                        if (!child.isMesh) {
+                            return;
+                        }
+                        child.castShadow = true;
+                        child.receiveShadow = true;
+                        if (child.material) {
+                            const material =
+                                child.material.clone();
+                            material.color =
+                                material.color ||
+                                new THREE.Color('#d6a53a');
+                            material.color.lerp(
+                                new THREE.Color('#d6a53a'),
+                                0.75
+                            );
+                            material.roughness = 0.28;
+                            material.metalness = 0.95;
+                            material.flatShading = false;
+                            material.envMapIntensity = 0.55;
+                            material.needsUpdate = true;
+                            if (material.map) {
+                                material.map.anisotropy = 16;
+                            }
+                            child.material = material;
+                        } else {
+                            child.material =
+                                goldMaterial.clone();
+                        }
+                    });
+                    if (
+                        gltf.animations &&
+                        gltf.animations.length > 0
+                    ) {
+                        mixer =
+                            new THREE.AnimationMixer(logoModel);
+                        gltf.animations.forEach((clip) => {
+                            mixer.clipAction(clip).play();
+                        });
+                    }
+                    const boxInitial =
+                        new THREE.Box3()
+                            .setFromObject(logoModel);
+                    const sizeInitial =
+                        boxInitial.getSize(
+                            new THREE.Vector3()
+                        );
+                    const maxDim = Math.max(
+                        sizeInitial.x,
+                        sizeInitial.y,
+                        sizeInitial.z
+                    );
+                    const targetScale =
+                        3.5 /
+                        (maxDim > 0.0001 ? maxDim : 1);
+                    logoModel.scale.setScalar(targetScale);
+                    logoModel.updateMatrixWorld(true);
+                    const boxScaled =
+                        new THREE.Box3()
+                            .setFromObject(logoModel);
+                    const centerScaled =
+                        boxScaled.getCenter(
+                            new THREE.Vector3()
+                        );
+                    logoModel.position.sub(centerScaled);
+                    logoPivot.position.y = -0.25;
+                },
+                undefined,
+                (error) => {
+                    console.error(
+                        'Error loading gold mountain logo:',
+                        error
+                    );
+                    createProceduralGoldMountainLogo();
+                }
+            );
+        }
+
+        function facetedCone(
+            radius,
+            height,
+            radialSegments,
+            material
+        ) {
+            let geometry = new THREE.ConeGeometry(
+                radius,
+                height,
+                radialSegments,
+                1,
+                false
+            );
+            geometry = geometry.toNonIndexed();
+            geometry.computeVertexNormals();
+            const mesh = new THREE.Mesh(geometry, material);
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            return mesh;
+        }
+
+        function createProceduralGoldMountainLogo() {
+            const goldMain = new THREE.MeshStandardMaterial({
+                color: '#d6a53a',
+                metalness: 0.95,
+                roughness: 0.28,
+                envMapIntensity: 0.55
+            });
+            const goldDark = new THREE.MeshStandardMaterial({
+                color: '#7c5115',
+                metalness: 0.9,
+                roughness: 0.35,
+                envMapIntensity: 0.5
+            });
+            const goldHighlight =
+                new THREE.MeshStandardMaterial({
+                    color: '#f0cc72',
+                    metalness: 0.92,
+                    roughness: 0.22,
+                    envMapIntensity: 0.6
+                });
+
+            const emblem = new THREE.Group();
+
+            /* Central high peak */
+            const centralPeak = facetedCone(
+                0.85,
+                2.1,
+                5,
+                goldMain
+            );
+            centralPeak.position.set(0, 1.05, 0);
+            centralPeak.rotation.y = Math.PI / 5;
+            emblem.add(centralPeak);
+
+            /* Highlight cap on the central peak */
+            const peakCap = facetedCone(
+                0.34,
+                0.8,
+                5,
+                goldHighlight
+            );
+            peakCap.position.set(0, 1.72, 0);
+            peakCap.rotation.y = Math.PI / 5;
+            emblem.add(peakCap);
+
+            /* Left supporting peak */
+            const leftPeak = facetedCone(
+                0.68,
+                1.35,
+                5,
+                goldDark
+            );
+            leftPeak.position.set(-0.92, 0.67, 0.14);
+            leftPeak.rotation.y = Math.PI / 3;
+            emblem.add(leftPeak);
+
+            /* Right supporting peak */
+            const rightPeak = facetedCone(
+                0.72,
+                1.55,
+                5,
+                goldMain
+            );
+            rightPeak.position.set(0.95, 0.77, -0.1);
+            rightPeak.rotation.y = -Math.PI / 4;
+            emblem.add(rightPeak);
+
+            /* Small foreground ridge */
+            const ridge = facetedCone(
+                0.42,
+                0.75,
+                4,
+                goldDark
+            );
+            ridge.position.set(0.28, 0.37, 0.62);
+            ridge.rotation.y = Math.PI / 7;
+            emblem.add(ridge);
+
+            /* Stable horizontal base plinth */
+            let baseGeometry = new THREE.CylinderGeometry(
+                1.75,
+                1.9,
+                0.22,
+                6,
+                1,
+                false
+            );
+            baseGeometry = baseGeometry.toNonIndexed();
+            baseGeometry.computeVertexNormals();
+            const goldBase = new THREE.MeshStandardMaterial({
+                color: '#8a5e1c',
+                metalness: 0.82,
+                roughness: 0.55,
+                envMapIntensity: 0.35
+            });
+            const base = new THREE.Mesh(
+                baseGeometry,
+                goldBase
+            );
+            base.position.set(0, -0.11, 0);
+            base.rotation.y = Math.PI / 6;
+            base.castShadow = true;
+            base.receiveShadow = true;
+            emblem.add(base);
+
+            /* Thin highlight rim under the base */
+            let rimGeometry = new THREE.CylinderGeometry(
+                1.92,
+                1.96,
+                0.05,
+                6,
+                1,
+                false
+            );
+            rimGeometry = rimGeometry.toNonIndexed();
+            rimGeometry.computeVertexNormals();
+            const baseRim = new THREE.Mesh(
+                rimGeometry,
+                goldMain
+            );
+            baseRim.position.set(0, -0.245, 0);
+            baseRim.rotation.y = Math.PI / 6;
+            baseRim.castShadow = true;
+            baseRim.receiveShadow = true;
+            emblem.add(baseRim);
+
+            logoModel = emblem;
+            logoPivot = new THREE.Group();
+            scene.add(logoPivot);
+            logoPivot.add(logoModel);
+
+            const boxInitial =
+                new THREE.Box3().setFromObject(logoModel);
+            const sizeInitial =
+                boxInitial.getSize(new THREE.Vector3());
+            const maxDim = Math.max(
+                sizeInitial.x,
+                sizeInitial.y,
+                sizeInitial.z
+            );
+            const targetScale =
+                3.5 / (maxDim > 0.0001 ? maxDim : 1);
+            logoModel.scale.setScalar(targetScale);
+            logoModel.updateMatrixWorld(true);
+            const boxScaled =
+                new THREE.Box3().setFromObject(logoModel);
+            const centerScaled =
+                boxScaled.getCenter(new THREE.Vector3());
+            logoModel.position.sub(centerScaled);
+            logoPivot.position.y = -0.25;
+        }
+
+        /* ---------- Camera framing ---------- */
+        /*
+         * Keyframed lookAt X offset:
+         *  slide 1 -> logo right of frame (look left)
+         *  slide 2 -> centered
+         *  slide 3 -> logo slightly left (look right)
+         *  slide 4 -> centered, camera pulled back
+         *  contact -> centered, behind/beside the panel
+         */
+        const LOOK_KEYS = [
+            [0.00, -0.9],
+            [0.28, 0.0],
+            [0.45, 0.0],
+            [0.58, 0.55],
+            [0.70, 0.55],
+            [0.81, 0.0],
+            [1.00, 0.0]
+        ];
+
+        function lookOffsetX(scroll) {
+            const s = Math.min(Math.max(scroll, 0), 1);
+            for (let i = 0; i < LOOK_KEYS.length - 1; i++) {
+                const [s0, v0] = LOOK_KEYS[i];
+                const [s1, v1] = LOOK_KEYS[i + 1];
+                if (s >= s0 && s <= s1) {
+                    const p = (s - s0) / (s1 - s0);
+                    const eased =
+                        (1 - Math.cos(p * Math.PI)) * 0.5;
+                    return v0 + (v1 - v0) * eased;
+                }
+            }
+            return 0;
+        }
+
+        function extraRadius(scroll) {
+            /* Breathing room mid-orbit, then pull back for slide 4 / contact */
+            const s = Math.min(Math.max(scroll, 0), 1);
+            const midP = Math.min(
+                Math.max((s - 0.38) / 0.4, 0),
+                1
+            );
+            const midBump = Math.sin(midP * Math.PI) * 0.5;
+            let latePull = 0;
+            if (s >= 0.68) {
+                const p = Math.min((s - 0.68) / 0.2, 1);
+                latePull =
+                    (1 - Math.cos(p * Math.PI)) * 0.5 * 0.7;
+            }
+            return midBump + latePull;
+        }
+
+        function updateCamera() {
+            const phi =
+                currentScroll *
+                Math.PI *
+                2.0;
+            const y =
+                0.35 +
+                Math.sin(
+                    currentScroll *
+                    Math.PI
+                ) *
+                0.8;
+            const radius =
+                4.2 -
+                Math.sin(
+                    currentScroll *
+                    Math.PI
+                ) *
+                0.6 +
+                extraRadius(currentScroll);
+            const x =
+                radius *
+                Math.sin(phi);
+            const z =
+                radius *
+                Math.cos(phi);
+
+            targetCameraPosition.set(x, y, z);
+            if (prefersReducedMotion) {
+                camera.position.lerp(
+                    targetCameraPosition,
+                    0.12
+                );
+            } else {
+                camera.position.lerp(
+                    targetCameraPosition,
+                    0.025
+                );
+            }
+
+            targetLookAt.set(
+                lookOffsetX(currentScroll),
+                -0.1,
+                0
+            );
+            currentLookAt.lerp(targetLookAt, 0.05);
+            camera.lookAt(currentLookAt);
+        }
+
+        /* ---------- Slide activation ---------- */
+        const SLIDE_RANGES = {
+            slide1: [-0.10, 0.14],
+            slide2: [0.25, 0.40],
+            slide3: [0.50, 0.66],
+            slide4: [0.75, 0.88],
+            contact: [0.91, 1.05]
+        };
+
+        function isActive(
+            value,
+            start,
+            end
+        ) {
+            return (
+                value >= start &&
+                value <= end
+            );
+        }
+
+        function updateSlides() {
+            const s = currentScroll;
+            slideEls.slide1.classList.toggle(
+                'active',
+                isActive(s, SLIDE_RANGES.slide1[0], SLIDE_RANGES.slide1[1])
+            );
+            const slide2Active = isActive(
+                s,
+                SLIDE_RANGES.slide2[0],
+                SLIDE_RANGES.slide2[1]
+            );
+            slideEls.slide2.classList.toggle(
+                'active',
+                slide2Active
+            );
+            imageMask.classList.toggle(
+                'active',
+                slide2Active
+            );
+            slideEls.slide3.classList.toggle(
+                'active',
+                isActive(s, SLIDE_RANGES.slide3[0], SLIDE_RANGES.slide3[1])
+            );
+            slideEls.slide4.classList.toggle(
+                'active',
+                isActive(s, SLIDE_RANGES.slide4[0], SLIDE_RANGES.slide4[1])
+            );
+            contactPanel.classList.toggle(
+                'active',
+                isActive(s, SLIDE_RANGES.contact[0], SLIDE_RANGES.contact[1])
+            );
+        }
+
+        /* ---------- Grid dots ---------- */
+        function updateGridDots(scroll) {
+            gridDots.forEach((dot, i) => {
+                const startY = (i * 17) % 80 + 10;
+                let speed = 90 + (i * 55) % 180;
+                if (i % 2 === 0) {
+                    speed = -speed;
+                }
+                let y = startY + scroll * speed;
+                y = ((y % 100) + 100) % 100;
+                dot.style.top = `${y}%`;
+            });
+        }
+
+        /* ---------- Progress indicator ---------- */
+        function updateProgress(scroll) {
+            const segmentCount = 5;
+            for (
+                let i = 1;
+                i <= segmentCount;
+                i++
+            ) {
+                const fill =
+                    dashFills[i - 1];
+                const start =
+                    (i - 1) /
+                    segmentCount;
+                const end =
+                    i /
+                    segmentCount;
+                let progress =
+                    (
+                        scroll -
+                        start
+                    ) /
+                    (
+                        end -
+                        start
+                    );
+                progress =
+                    Math.max(
+                        0,
+                        Math.min(
+                            1,
+                            progress
+                        )
+                    );
+                fill.style.height =
+                    `${progress * 100}%`;
+            }
+        }
+
+        /* ---------- Holographic panels ---------- */
+        function updateHoloPanels() {
+            const motionScale =
+                prefersReducedMotion || isTouchDevice
+                    ? 0.3
+                    : 1.0;
+            for (let i = 0; i < holoPanels.length; i++) {
+                const panel = holoPanels[i];
+                const depth =
+                    parseFloat(panel.dataset.depth) || 1;
+                const driftY =
+                    Math.sin(
+                        elapsedTime * 0.35 + i * 1.7
+                    ) * 8 * motionScale;
+                const driftX =
+                    Math.cos(
+                        elapsedTime * 0.22 + i * 2.3
+                    ) * 5 * motionScale;
+                const parallaxY =
+                    -currentScroll * depth * 140 *
+                    motionScale;
+                const parallaxX =
+                    mouseX * depth * -9 * motionScale;
+                panel.style.transform =
+                    'translate3d(' +
+                    (driftX + parallaxX) +
+                    'px, ' +
+                    (driftY + parallaxY) +
+                    'px, 0)';
+                const wave =
+                    0.5 +
+                    Math.sin(
+                        elapsedTime * 0.3 + i * 1.3
+                    ) * 0.5;
+                panel.style.opacity =
+                    (0.28 + wave * 0.5).toFixed(3);
+            }
+        }
+
+        /* ---------- Scanning light (Technology section) ---------- */
+        function updateScanLight() {
+            if (!scanLight) {
+                return;
+            }
+            const techMid = 0.58;
+            const techFactor = Math.max(
+                0,
+                1 -
+                Math.abs(currentScroll - techMid) /
+                0.13
+            );
+            scanLight.intensity = techFactor * 4.5;
+            scanLight.position.set(
+                Math.sin(elapsedTime * 0.65) * 3.0,
+                2.2 + Math.sin(elapsedTime * 0.32) * 0.6,
+                2.6
+            );
+            if (rimLight) {
+                rimLight.intensity =
+                    4.5 + techFactor * 3.5;
+            }
+        }
+
+        /* ---------- Init WebGL ---------- */
+        function initWebGL() {
+            scene = new THREE.Scene();
+            scene.background =
+                new THREE.Color('#000000');
+            scene.fog =
+                new THREE.FogExp2('#000000', 0.01);
+            camera = new THREE.PerspectiveCamera(
+                50,
+                sizes.width / sizes.height,
+                0.1,
+                100
+            );
+            camera.position.set(0, 0.2, 3.0);
+            scene.add(camera);
+
+            renderer = new THREE.WebGLRenderer({
+                canvas,
+                antialias: true,
+                alpha: false,
+                powerPreference: 'high-performance'
+            });
+            renderer.setSize(sizes.width, sizes.height);
+            const maxPixelRatio =
+                (isSmallScreen || isTouchDevice)
+                    ? 1.5
+                    : 2;
+            renderer.setPixelRatio(
+                Math.min(
+                    window.devicePixelRatio,
+                    maxPixelRatio
+                )
+            );
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type =
+                THREE.PCFSoftShadowMap;
+            renderer.toneMapping =
+                THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 2.2;
+            renderer.outputColorSpace =
+                THREE.SRGBColorSpace;
+
+            createBackgroundShader();
+            createLighting();
+            createEnvironmentReflections();
+            createParticles();
+            createTradeNetwork();
+            loadGoldMountainLogo();
+        }
+
+        /* ---------- Resize ---------- */
+        function onWindowResize() {
+            sizes.width =
+                window.innerWidth;
+            sizes.height =
+                window.innerHeight;
+            if (camera) {
+                camera.aspect =
+                    sizes.width /
+                    sizes.height;
+                camera.updateProjectionMatrix();
+            }
+            if (renderer) {
+                renderer.setSize(
+                    sizes.width,
+                    sizes.height
+                );
+                const maxPixelRatio =
+                    window.innerWidth < 900
+                        ? 1.5
+                        : 2;
+                renderer.setPixelRatio(
+                    Math.min(
+                        window.devicePixelRatio,
+                        maxPixelRatio
+                    )
+                );
+            }
+            shaderUniforms
+                .uResolution
+                .value
+                .set(
+                    sizes.width,
+                    sizes.height
+                );
+        }
+
+        window.addEventListener('resize', () => {
+            if (resizeTimer) {
+                clearTimeout(resizeTimer);
+            }
+            resizeTimer = setTimeout(
+                onWindowResize,
+                150
+            );
+        });
+
+        /* ---------- Visibility ---------- */
+        document.addEventListener(
+            'visibilitychange',
+            () => {
+                isPageVisible =
+                    !document.hidden;
+                if (isPageVisible) {
+                    clock.getDelta();
+                }
+            }
+        );
+
+        /* ---------- Animation loop ---------- */
+        function animate() {
+            requestAnimationFrame(animate);
+            if (!isPageVisible) {
+                return;
+            }
+
+            const deltaTime =
+                Math.min(
+                    clock.getDelta(),
+                    0.05
+                );
+            elapsedTime += deltaTime;
+
+            if (mixer) {
+                mixer.update(deltaTime);
+            }
+
+            /* Scroll interpolation */
+            const maxScroll =
+                document.documentElement.scrollHeight -
+                window.innerHeight;
+            const scrollTop =
+                window.scrollY !== undefined
+                    ? window.scrollY
+                    : (
+                        window.pageYOffset !== undefined
+                            ? window.pageYOffset
+                            : document.documentElement.scrollTop
+                    );
+            targetScroll =
+                maxScroll > 0
+                    ? scrollTop / maxScroll
+                    : 0;
+            currentScroll +=
+                (
+                    targetScroll -
+                    currentScroll
+                ) *
+                scrollLerp;
+
+            /* Mouse interpolation */
+            if (!prefersReducedMotion) {
+                mouseX +=
+                    (targetMouseX - mouseX) *
+                    0.05;
+                mouseY +=
+                    (targetMouseY - mouseY) *
+                    0.05;
+            }
+
+            /* Outer cursor interpolation */
+            if (!isTouchDevice) {
+                outerCursorX +=
+                    (cursorX - outerCursorX) * 0.2;
+                outerCursorY +=
+                    (cursorY - outerCursorY) * 0.2;
+                cursorOuter.style.left =
+                    `${outerCursorX}px`;
+                cursorOuter.style.top =
+                    `${outerCursorY}px`;
+            }
+
+            /* Logo tilt */
+            if (logoPivot && !prefersReducedMotion) {
+                const tiltScale =
+                    isTouchDevice ? 0.35 : 1.0;
+                logoPivot.rotation.y =
+                    mouseX * 0.18 * tiltScale;
+                logoPivot.rotation.x =
+                    mouseY * 0.10 * tiltScale;
+            }
+
+            /* DOM-driven updates run with or without WebGL */
+            updateSlides();
+            updateGridDots(currentScroll);
+            updateProgress(currentScroll);
+            updateHoloPanels();
+
+            if (webglAvailable) {
+                updateCamera();
+                updateParticles(deltaTime);
+                updateTradeNetwork(deltaTime);
+                updateScanLight();
+
+                shaderUniforms.uTime.value = elapsedTime;
+                shaderUniforms.uScroll.value =
+                    currentScroll;
+                shaderUniforms.uMouse.value.set(
+                    mouseX,
+                    mouseY
+                );
+
+                renderer.render(scene, camera);
+            }
+        }
+
+        /* ---------- Init ---------- */
+        let initialized = false;
+
+        function init() {
+            if (initialized) {
+                return;
+            }
+            initialized = true;
+            cacheDOM();
+            splitTitlesIntoChars();
+            setupImageFallbacks();
+            try {
+                initWebGL();
+                webglAvailable = true;
+                webglFallbackEl.classList.remove('visible');
+            } catch (error) {
+                console.error(
+                    'WebGL initialization failed:',
+                    error
+                );
+                webglAvailable = false;
+                webglFallbackEl.classList.add('visible');
+                canvas.style.display = 'none';
+            }
+            onWindowResize();
+            setupNavigation();
+            setupCursor();
+            animate();
+        }
+
+        window.addEventListener(
+            'DOMContentLoaded',
+            () => {
+                init();
+            }
+        );
+
+        if (document.readyState !== 'loading') {
+            init();
+        }
+    </script>
+</body>
+</html>
